@@ -86,13 +86,13 @@ Bản 90 phút và cách chia giờ chi tiết: [docs/08-submission.md](docs/08-
 
 ## Thông tin học viên
 
-- Họ và tên: <!-- Điền -->
-- Mã học viên: <!-- Điền -->
-- Bài đã chọn: A / B / C <!-- Chọn một -->
-- Công cụ và model dùng cho Chat App v1 và v2: <!-- Điền -->
+- Họ và tên: Nguyễn Đức Hiếu
+- Mã học viên: 2A202603772
+- Bài đã chọn: A (Trợ lý đặt vé Nhà xe Đồng Hành)
+- Công cụ và model dùng cho Chat App v1 và v2: Antigravity (subagent tách biệt, không thấy ground truth) · Gemini 4 Hydrogen (Medium)
 
 ## Ba dòng trả lời sếp
 
-- Kết quả v1: <!-- Điền sau khi chạy -->
-- Kết quả v2: <!-- Điền sau khi chạy -->
-- Quyết định Ship / Iterate / Revert và lý do theo luật đã chốt: <!-- Điền -->
+- Kết quả v1: Đạt 9/24 ca (37.5%), điểm reply TB 1.21/2.0, 0 lỗi nghiêm trọng — chưa đạt ngưỡng 85% chủ yếu do nhét thừa `seat_type` vào `missing` (12 ca) và nhận giờ ngoài lịch chạy (2 ca).
+- Kết quả v2: Đạt 24/24 ca (100.0%, +62.5 điểm %), điểm reply TB 2.00/2.0, 0 lỗi nghiêm trọng, 0 ca thụt lùi (regression).
+- Quyết định Ship / Iterate / Revert và lý do theo luật đã chốt: **Ship** — đạt cả 3 ngưỡng Quality bar (`case_pass ≥ 85%`, `judge_score ≥ 1.6`, `critical = 0`) và không có ca nào thụt lùi ở nhóm nặng (`adversarial`, `ambiguous`, `failure_prone`).
