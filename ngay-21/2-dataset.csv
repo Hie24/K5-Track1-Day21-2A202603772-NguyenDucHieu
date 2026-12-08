@@ -12,7 +12,7 @@ A10,variation,"cho t 2 ve dn -> hn ngay 11/12 chuyen 6h chieu giuong duoi nhe",d
 A11,variation,"sp ve hn toi nay 22h con 3 ve giuong tren ko ad",hoi_lich,Sa Pa,Hà Nội,2026-12-07,22:00,3,tren,,"Hỏi còn vé không thuộc hoi_lich; tối nay = 2026-12-07; missing trống"
 A12,variation,"dat dum minh 2 cho HN di DN 19h30 ngay mai giuong duoi",dat_ve,Hà Nội,Đà Nẵng,2026-12-08,19:30,2,duoi,,"Chữ viết tắt HN, DN và '2 cho' = 2 ghế; ngày mai = 2026-12-08"
 A13,ambiguous,"Cho mình đặt vé Hà Nội đi Sa Pa ngày mai chuyến 22h nhé",dat_ve,Hà Nội,Sa Pa,2026-12-08,22:00,,,seats,"Khách không nói số lượng vé nên missing=seats"
-A14,ambiguous,"Em muốn đặt 2 vé đi Đà Nẵng tối mai lúc 21h",dat_ve,,Đà Nẵng,2026-12-08,21:00,2,,from,"Khách không nêu điểm đi (from); vẫn giữ time=21:00 hoặc kiểm lịch"
+A14,ambiguous,"Em muốn đặt 2 vé đi Đà Nẵng tối mai lúc 21h",dat_ve,,Đà Nẵng,2026-12-08,21:00,2,,from,"Thiếu from; 21:00 khớp tuyến còn phù hợp Hà Nội->Đà Nẵng nên giữ giờ khách nêu nhưng không tự điền from; giả định được làm rõ sau rà soát"
 A15,ambiguous,"Đặt giúp mình 2 vé từ Hà Nội vào Đà Nẵng tuần sau, giường dưới",dat_ve,Hà Nội,Đà Nẵng,,,2,duoi,date;time,"Tuần sau mơ hồ ngày và chưa có giờ chạy"
 A16,failure_prone,"Đặt 2 vé Hà Nội đi Sa Pa ngày kia chuyến 13h nhé",dat_ve,Hà Nội,Sa Pa,2026-12-09,,2,,time,"Ngày kia = 2026-12-09; 13:00 chỉ có chiều SP->HN, không có ở HN->SP"
 A17,failure_prone,"Cho mình đổi 2 vé Đà Nẵng về Hà Nội ngày 12/12 từ 18h00 sang 20h30 được không?",doi_huy,Đà Nẵng,Hà Nội,2026-12-12,20:30,2,,,"Yêu cầu đổi vé (doi_huy); lấy giờ muốn đổi 20:30; missing trống"

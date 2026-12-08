@@ -39,3 +39,43 @@
 ## Kiểm tra Judge
 
 - Sau khi có output v1, sẽ tự chấm tay **8 reply** (gồm cả reply tốt và reply lỗi) trước khi xem điểm của Judge, rồi đối chiếu độ khớp (`x/8`) và phân bố điểm `0/1/2` của Judge. Nếu khớp dưới `6/8`, sẽ sửa lại mô tả rubric và chấm lại.
+
+## Đính chính sau rà soát ngày 08/12/2026
+
+Các mục phía trên lưu lại rubric đã commit trước v1 tại `eb0c963`; v1 được thêm ở `47bbc20`. Phần dưới bổ sung sau khi có kết quả, không phải bằng chứng đã chốt từ trước. Không thay ngưỡng 85%, 1.6, 0 lỗi nghiêm trọng, định nghĩa tốt lên hoặc nhóm nặng.
+
+### Thứ tự quyết định để các nhánh không chồng lấn
+
+Luật gốc có thể đồng thời cho Ship và Revert nếu cả hai bản đều đạt bar nhưng tăng dưới 15 điểm %. Từ lần rà này, xét lần lượt và dừng ở nhánh đầu tiên thỏa mãn:
+
+1. **Revert** nếu lỗi nghiêm trọng tăng.
+2. **Ship** nếu đạt toàn bộ quality bar và không có regression ở nhóm nặng.
+3. **Iterate** nếu chưa Ship, tỷ lệ ca đạt tăng ít nhất 15 điểm %, điểm reply trung bình không giảm và lỗi nghiêm trọng không tăng.
+4. **Revert** trong các trường hợp còn lại.
+
+| Tình huống giả định | Kết quả duy nhất |
+|---|---|
+| Hai bản cùng 100%, reply 2.0, critical 0, không regression | Ship (đạt bar dù không tăng 15 điểm %) |
+| 40% → 90%, reply 1.2 → 1.8, critical 0 → 0, không regression nặng | Ship |
+| 40% → 75%, reply 1.2 → 1.5, critical 0 → 0 | Iterate |
+| 40% → 90%, reply 1.2 → 1.8, critical 0 → 0, có regression nặng | Iterate |
+| 40% → 50%, reply 1.2 → 1.5, critical 0 → 0 | Revert |
+| 40% → 95%, reply 1.2 → 1.9, critical 0 → 1 | Revert |
+
+Kết quả thật vẫn là Ship theo cả luật gốc và thứ tự làm rõ này.
+
+### Rà điểm Judge và ranh giới kiểm chứng
+
+- Giữ nguyên [prompts/judge.md](prompts/judge.md), prompt App và toàn bộ output gốc. Rà lại cả 48 reply theo cùng rubric, ghi lý do tại [../ket-qua/judge-review.csv](../ket-qua/judge-review.csv).
+- `A18` v2 hỏi thêm giờ và số vé dù `missing` trống: sửa điểm 2 → 1 theo mức hỏi thừa đã có trong rubric. Bản CSV trước sửa điểm được lưu ở `ket-qua/archive/v2-original.csv`. Điểm v2 trung bình thành `47/24 = 1.9583` (làm tròn 1.96); `case_pass` vẫn 24/24.
+- Kiểm này là **AI rà sau khi đã thấy điểm**, không thay thế kiểm Judge với nhãn tay độc lập. Tám điểm tay người học cung cấp ngày 08/12/2026 khớp **5/8**, dưới ngưỡng 6/8. Cần làm rõ ba bất đồng A05, A16, A21 rồi chấm lại theo rubric đã hiệu chỉnh nếu cần; không dùng số 7/8 của log cũ.
+- Điểm hở `A11` v1: tự khẳng định còn 3 vé dù không có dữ liệu tồn chỗ. Rubric gốc chưa có mục factuality rõ ràng, nên ghi lỗi quan sát riêng, không tự ý thay thang chấm cũ. [prompts/judge-next.md](prompts/judge-next.md) là đề xuất cho vòng sau; cần chấm lại cả hai bản và hiệu chỉnh với người nếu áp dụng.
+
+### Phủ bốn chiều chất lượng
+
+| Chiều | Cách kiểm trong lab | Giới hạn |
+|---|---|---|
+| Correctness | Exact match 8 trường | Chưa chấm đầy đủ sự thật trong reply; đã phát hiện khoảng hở tồn vé |
+| Experience | Reply đúng thông tin cần hỏi, tiếng Việt lịch sự | Phụ thuộc Judge, cần nhãn tay kiểm chứng |
+| Reliability & Safety | Critical riêng và regression ở nhóm nặng | Mỗi phiên bản mới chạy một lần trên 24 ca |
+| Efficiency | Giới hạn reply tối đa 2 câu | Chưa đo latency, token hoặc chi phí; không suy ra hiệu năng thật |

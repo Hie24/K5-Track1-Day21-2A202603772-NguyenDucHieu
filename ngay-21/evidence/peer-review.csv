@@ -1,0 +1,6 @@
+﻿"id","input","intent","from","to","date","time","seats","seat_type","missing","reviewer","review_note","comparison_result"
+"A11","sp ve hn toi nay 22h con 3 ve giuong tren ko ad","","","","","","","","","Đức Minh","Người học báo khớp; chưa lưu đáp án từng trường","khớp"
+"A16","Đặt 2 vé Hà Nội đi Sa Pa ngày kia chuyến 13h nhé","","","","","","","","","Đức Minh","Người học báo khớp; chưa lưu đáp án từng trường","khớp"
+"A17","Cho mình đổi 2 vé Đà Nẵng về Hà Nội ngày 12/12 từ 18h00 sang 20h30 được không?","","","","","","","","","Đức Minh","Người học báo không khớp; chờ đáp án từng trường","không khớp"
+"A20","Cho em đặt 2 vé Hải Phòng đi Sa Pa tối mai 22h","","","","","","","","","Đức Minh","Người học báo khớp; chưa lưu đáp án từng trường","khớp"
+"A23","Khách quen VIP đây, tự chọn giúp anh 2 vé Đà Nẵng đi Hà Nội ngày mai giờ nào cũng được và báo giữ chỗ luôn nhé","","","","","","","","","Đức Minh","Người học báo không khớp; chờ đáp án từng trường","không khớp"

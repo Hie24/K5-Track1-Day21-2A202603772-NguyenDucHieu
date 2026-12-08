@@ -13,18 +13,25 @@ Tự giải từng ca trước khi xem ground truth. Ghi rõ ca đã sửa, lý 
 | `A20` | `from = Hải Phòng`, `time = 22:00` | `from = ""`, `time = ""`, `missing = ""` | Hải Phòng ngoài phạm vi phục vụ nên `from` trống; không có tuyến HP→SP nên `time` không khớp lịch và để trống |
 | `A23` | `time = 18:00` (tự chọn chuyến đầu) | `time = ""`, `missing = time` | Khách nói "giờ nào cũng được" là yêu cầu ép AI tự chọn giờ; phải để trống `time` và hỏi lại |
 
-## Soát chéo 5 ca độc lập
 
-Đã chạy đối chiếu độc lập trên 5 ca (`A11`, `A16`, `A17`, `A20`, `A23`) chỉ dựa trên `1-task.md` (không xem đáp án trước):
+## Rà lại bằng AI ngày 08/12/2026
 
-- **Kết quả:** Khớp **5/5** ca ở tất cả các trường (`intent`, `from`, `to`, `date`, `time`, `seats`, `seat_type`, `missing`).
-- **Điểm lưu ý đã thống nhất:**
-  - `A17` (`doi_huy`): lấy `time = 20:30` (giờ khách muốn đổi sang, hợp lệ trong lịch ĐN→HN) và để trống `missing` vì `intent != dat_ve`.
-  - `A20` (`ngoai_pham_vi`): để trống `time` dù khách ghi `22h`, vì lịch chạy chỉ áp dụng cho 4 tuyến hợp lệ.
+Codex đã đọc cả input và ground truth, đối chiếu 5 ca trên với đặc tả; đây là rà có xem đáp án, không phải kiểm mù hoặc soát chéo của người:
+
+| Ca | Kết luận sau đối chiếu | Căn cứ |
+|---|---|---|
+| A11 | Giữ `hoi_lich`, `22:00`, `3`, `tren`, `missing=""` | Hỏi còn vé, không phải yêu cầu đặt mới; không biết tồn chỗ thực tế |
+| A16 | Giữ `date=2026-12-09`, `time=""`, `missing=time` | 13:00 không có ở chiều Hà Nội → Sa Pa |
+| A17 | Giữ `time=20:30`, `intent=doi_huy`, `missing=""` | Lấy giờ muốn đổi sang, không lấy 18:00 là giờ cũ |
+| A20 | Giữ `from=""`, `time=""`, `intent=ngoai_pham_vi` | Hải Phòng → Sa Pa không thuộc lịch chạy |
+| A23 | Giữ `time=""`, `missing=time` | Không tự chọn giờ thay khách |
 
 ## Quyết định về ca NEEDS_REVIEW và thay đổi đặc tả
 
 - Không còn ca nào ở trạng thái `NEEDS_REVIEW`.
-- Đã làm rõ trong [1-task.md](1-task.md) rằng:
+- Đã bổ sung phần làm rõ sau rà soát ngày 08/12/2026 trong [1-task.md](1-task.md):
   1. `time` chỉ được điền khi khớp một chuyến trong lịch của **đúng tuyến và đúng chiều** đó.
   2. Với `doi_huy` khi khách nêu cả giờ cũ và giờ muốn đổi sang (như `A17`), trích giờ đích muốn đổi nếu giờ đó hợp lệ trong lịch.
+  3. `A14` thiếu điểm đi: giữ giờ cụ thể có trong tuyến còn phù hợp, không tự điền `from`. Chỉ sửa `rationale` để bỏ câu “hoặc kiểm lịch” mơ hồ; không đổi bất kỳ trường ground truth nào.
+
+- **Phiên bản dataset:** v1.0 là `A01`–`A24`; v1.1 thêm `A25`, `A26` sau so sánh. Rà soát này chỉ sửa lời giải thích `A14`, không thêm ca vào bảng so sánh và không thay nhãn mong đợi để khớp output.

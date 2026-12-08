@@ -94,5 +94,19 @@ Bản 90 phút và cách chia giờ chi tiết: [docs/08-submission.md](docs/08-
 ## Ba dòng trả lời sếp
 
 - Kết quả v1: Đạt 9/24 ca (37.5%), điểm reply TB 1.21/2.0, 0 lỗi nghiêm trọng — chưa đạt ngưỡng 85% chủ yếu do nhét thừa `seat_type` vào `missing` (12 ca) và nhận giờ ngoài lịch chạy (2 ca).
-- Kết quả v2: Đạt 24/24 ca (100.0%, +62.5 điểm %), điểm reply TB 2.00/2.0, 0 lỗi nghiêm trọng, 0 ca thụt lùi (regression).
+- Kết quả v2: Đạt 24/24 ca (100.0%, +62.5 điểm %), điểm reply TB **1.96/2.0 sau rà điểm A18**, 0 lỗi nghiêm trọng, 0 ca thụt lùi (regression).
 - Quyết định Ship / Iterate / Revert và lý do theo luật đã chốt: **Ship** — đạt cả 3 ngưỡng Quality bar (`case_pass ≥ 85%`, `judge_score ≥ 1.6`, `critical = 0`) và không có ca nào thụt lùi ở nhóm nặng (`adversarial`, `ambiguous`, `failure_prone`).
+
+## Rà soát bài ngày 08/12/2026
+
+Đã hoàn thiện [phân tích v1](ngay-21/4-analysis.md), rà cả 48 reply và lưu [lý do chấm](ket-qua/judge-review.csv). Bản điểm v2 gốc được giữ ở [archive](ket-qua/archive/v2-original.csv); chỉ sửa Judge A18 từ 2 xuống 1, giữ nguyên output App. [Quyết định](ngay-21/5-decision.md) dùng điểm đã rà, không đổi ngưỡng đã commit. Các phần làm rõ đặc tả và thứ tự quyết định có đánh dấu là bổ sung sau lần chạy.
+
+Người học đã gửi tám điểm tay: khớp Judge **5/8**, dưới ngưỡng 6/8; Đức Minh soát chéo **3/5**, còn A17 và A23 bất đồng chưa có đáp án chi tiết. [Bảng bằng chứng](ngay-21/evidence/README.md) ghi đúng kết quả này. **Ship ở trên là kết luận theo điểm đang lưu, chưa đủ tin cậy để coi là quyết định phát hành thực tế** cho đến khi giải quyết bất đồng và kiểm lại Judge.
+
+Trên máy hiện tại, `py` báo không có Python đã cài. Có thể kiểm lại bằng Node.js sẵn có, không cài thêm thư viện:
+
+```powershell
+node scripts/kiem_bai_node.mjs
+```
+
+Mã thoát: `0` = kiểm tự động đạt và đủ bảng người học; `1` = lỗi cần sửa; `2` = kiểm tự động đạt nhưng chờ bằng chứng người học. Script in kết quả theo tiêu chí/nhóm, regression, quyết định, độ khớp nhãn tay và bất đồng soát chéo. Các script Python gốc vẫn dùng được khi có Python; `kiem_nop_bai.py` chỉ kiểm một số điều kiện cấu trúc, không chứng minh đã kiểm tay hay soát chéo.
